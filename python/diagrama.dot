@@ -1,0 +1,40 @@
+digraph ER {
+  graph [splines=ortho, rankdir=LR];
+  node [shape=record, fontname="Helvetica"];
+
+  TiposRopa [label="{TiposRopa|+ TipoRopaID: INT PK\l+ Nombre: VARCHAR(50) UNIQUE\l+ Descripcion: VARCHAR(200)\l}"];
+  Marcas [label="{Marcas|+ MarcaID: INT PK\l+ Nombre: VARCHAR(50) UNIQUE\l+ PaisOrigen: VARCHAR(50)\l}"];
+  TiposTela [label="{TiposTela|+ TipoTelaID: INT PK\l+ Nombre: VARCHAR(50) UNIQUE\l+ Descripcion: VARCHAR(200)\l}"];
+  Temporadas [label="{Temporadas|+ TemporadaID: INT PK\l+ Nombre: VARCHAR(50) UNIQUE\l+ Descripcion: VARCHAR(200)\l}"];
+  Colores [label="{Colores|+ ColorID: INT PK\l+ Nombre: VARCHAR(50) UNIQUE\l}"];
+  Tallas [label="{Tallas|+ TallaID: INT PK\l+ Nombre: VARCHAR(10) UNIQUE\l}"];
+  Productos [label="{Productos|+ ProductoID: INT PK\l+ Nombre: VARCHAR(100)\l+ Modelo: VARCHAR(50)\l+ TipoRopaID: INT FK\l+ MarcaID: INT FK\l+ TipoTelaID: INT FK\l+ TemporadaID: INT FK\l+ Precio: DECIMAL(10,2)\l}"];
+  VariantesProducto [label="{VariantesProducto|+ VarianteID: INT PK\l+ ProductoID: INT FK\l+ ColorID: INT FK\l+ TallaID: INT FK\l+ Stock: INT\l}"];
+  CategoriasClientes [label="{CategoriasClientes|+ CategoriaClienteID: INT PK\l+ Nombre: VARCHAR(50) UNIQUE\l+ DescuentoPorcentaje: DECIMAL(5,2)\l}"];
+  Clientes [label="{Clientes|+ ClienteID: INT PK\l+ Nombre: VARCHAR(100)\l+ Email: VARCHAR(100) UNIQUE\l+ Telefono: VARCHAR(20)\l+ Direccion: VARCHAR(200)\l+ CategoriaClienteID: INT FK\l+ FechaRegistro: DATE\l}"];
+  Usuarios [label="{Usuarios|+ UsuarioID: INT PK\l+ NombreUsuario: VARCHAR(50) UNIQUE\l+ Contrasena: VARCHAR(100)\l+ NombreCompleto: VARCHAR(100)\l+ Rol: VARCHAR(50)\l+ FechaCreacion: DATE\l}"];
+  MetodosPago [label="{MetodosPago|+ MetodoPagoID: INT PK\l+ Nombre: VARCHAR(50) UNIQUE\l}"];
+  Ventas [label="{Ventas|+ VentaID: INT PK\l+ ClienteID: INT FK\l+ UsuarioID: INT FK\l+ FechaVenta: DATETIME\l+ Total: DECIMAL(10,2)\l+ DescuentoAplicado: DECIMAL(10,2)\l+ MetodoPagoID: INT FK\l}"];
+  DetallesVentas [label="{DetallesVentas|+ DetalleVentaID: INT PK\l+ VentaID: INT FK\l+ VarianteID: INT FK\l+ Cantidad: INT\l+ PrecioUnitario: DECIMAL(10,2)\l+ SubTotal: DECIMAL(10,2)\l}"];
+  Proveedores [label="{Proveedores|+ ProveedorID: INT PK\l+ Nombre: VARCHAR(100) UNIQUE\l+ Telefono: VARCHAR(20)\l+ Email: VARCHAR(100)\l+ Direccion: VARCHAR(200)\l}"];
+  OrdenesCompra [label="{OrdenesCompra|+ OrdenCompraID: INT PK\l+ ProveedorID: INT FK\l+ FechaOrden: DATETIME\l+ Estado: ENUM('Pendiente','Recibida','Cancelada')\l}"];
+  DetallesOrdenCompra [label="{DetallesOrdenCompra|+ DetalleOrdenID: INT PK\l+ OrdenCompraID: INT FK\l+ VarianteID: INT FK\l+ Cantidad: INT\l+ PrecioCompra: DECIMAL(10,2)\l}"];
+
+  /* Relaciones */
+  Productos -> TiposRopa [label="FK"];
+  Productos -> Marcas [label="FK"];
+  Productos -> TiposTela [label="FK"];
+  Productos -> Temporadas [label="FK"];
+  VariantesProducto -> Productos [label="FK"];
+  VariantesProducto -> Colores [label="FK"];
+  VariantesProducto -> Tallas [label="FK"];
+  Clientes -> CategoriasClientes [label="FK"];
+  Ventas -> Clientes [label="FK"];
+  Ventas -> Usuarios [label="FK"];
+  Ventas -> MetodosPago [label="FK"];
+  DetallesVentas -> Ventas [label="FK"];
+  DetallesVentas -> VariantesProducto [label="FK"];
+  OrdenesCompra -> Proveedores [label="FK"];
+  DetallesOrdenCompra -> OrdenesCompra [label="FK"];
+  DetallesOrdenCompra -> VariantesProducto [label="FK"];
+}
